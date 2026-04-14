@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gleam by Namie — Gold Fashion Jewelry</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D49A;
+    --gold-dark: #8B6914;
+    --cream: #FAF7F2;
+    --charcoal: #1A1A1A;
+    --warm-gray: #6B6560;
+    --border: rgba(201,168,76,0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    font-weight: 300;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem; font-weight: 600; letter-spacing: 0.05em;
+    color: var(--charcoal); text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--warm-gray); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .admin-btn {
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    background: none; border: 1px solid var(--border); color: var(--warm-gray);
+    padding: 0.4rem 1rem; cursor: pointer; font-family: 'Jost', sans-serif;
+    transition: all 0.2s;
+  }
+  .admin-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 55%; height: 100%;
+    background: linear-gradient(135deg, #F5EDD6 0%, #EDD98A22 100%);
+    clip-path: polygon(10% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+  .hero-text { position: relative; z-index: 2; max-width: 520px; }
+  .hero-eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 300; line-height: 1.05;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 0.95rem; line-height: 1.8; color: var(--warm-gray);
+    margin-bottom: 2.5rem; max-width: 380px;
+  }
+  .hero-cta {
+    display: inline-block;
+    padding: 0.9rem 2.5rem;
+    background: var(--gold); color: #fff;
+    font-family: 'Jost', sans-serif; font-size: 0.78rem;
+    letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .hero-cta:hover { background: var(--gold-dark); }
+  .hero-image-wrap {
+    position: absolute; right: 5%; top: 50%;
+    transform: translateY(-50%);
+    width: min(420px, 42vw);
+  }
+  .hero-image-wrap img {
+    width: 100%; border-radius: 2px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.15);
+  }
+  .hero-badge {
+    position: absolute; bottom: -1rem; left: -2rem;
+    background: var(--charcoal); color: var(--gold-light);
+    padding: 1rem 1.5rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem; font-style: italic;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 0.9rem 0; background: var(--charcoal);
+  }
+  .marquee {
+    display: flex; gap: 3rem; white-space: nowrap;
+    animation: scroll 20s linear infinite;
+  }
+  .marquee span {
+    font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold-light);
+  }
+  .marquee span.dot { color: var(--gold); font-size: 0.5rem; }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── SECTION HEADER ── */
+  .section-header { text-align: center; margin-bottom: 3.5rem; }
+  .section-eyebrow {
+    font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem); font-weight: 300;
+  }
+
+  /* ── COLLECTION ── */
+  .collection { padding: 6rem 4rem; }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 2rem;
+  }
+  .product-card {
+    background: #fff; cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .product-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+  .product-img-wrap { aspect-ratio: 1; overflow: hidden; background: #f5f0ea; }
+  .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .product-card:hover .product-img-wrap img { transform: scale(1.05); }
+  .product-info { padding: 1.2rem; border-top: 1px solid var(--border); }
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; font-weight: 400; margin-bottom: 0.4rem;
+  }
+  .product-desc { font-size: 0.8rem; color: var(--warm-gray); margin-bottom: 0.8rem; line-height: 1.6; }
+  .product-footer { display: flex; justify-content: space-between; align-items: center; }
+  .product-price { font-size: 0.95rem; color: var(--gold-dark); font-weight: 500; }
+  .order-btn {
+    font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+    background: var(--charcoal); color: var(--gold-light);
+    border: none; padding: 0.5rem 1rem; cursor: pointer;
+    font-family: 'Jost', sans-serif; transition: background 0.2s;
+  }
+  .order-btn:hover { background: var(--gold); color: #fff; }
+
+  /* ── ABOUT ── */
+  .about {
+    padding: 6rem 4rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    background: var(--charcoal); color: var(--cream);
+  }
+  .about-text .section-eyebrow { color: var(--gold); }
+  .about-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 300;
+    margin-bottom: 1.5rem; line-height: 1.2;
+  }
+  .about-body { font-size: 0.9rem; line-height: 1.9; color: #bbb; }
+  .about-body p { margin-bottom: 1rem; }
+  .about-feature { margin-top: 2rem; display: flex; gap: 2rem; }
+  .feature-item { text-align: center; }
+  .feature-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; color: var(--gold); display: block;
+  }
+  .feature-label { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: #888; }
+  .about-image { position: relative; }
+  .about-image img { width: 100%; border-radius: 2px; }
+  .about-accent {
+    position: absolute; bottom: -1.5rem; right: -1.5rem;
+    width: 60%; height: 60%;
+    border: 2px solid var(--gold); opacity: 0.3;
+    pointer-events: none;
+  }
+
+  /* ── DELIVERY ── */
+  .delivery { padding: 5rem 4rem; text-align: center; background: #F5EDD6; }
+  .delivery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+  .delivery-card { background: #fff; padding: 2rem; }
+  .delivery-icon { font-size: 1.5rem; color: var(--gold); margin-bottom: 1rem; }
+  .delivery-title { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; margin-bottom: 0.5rem; }
+  .delivery-text { font-size: 0.85rem; color: var(--warm-gray); line-height: 1.7; }
+
+  /* ── CONTACT ── */
+  .contact { padding: 6rem 4rem; max-width: 700px; margin: 0 auto; text-align: center; }
+  .contact-links { display: flex; justify-content: center; gap: 2rem; margin-top: 2.5rem; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 0.85rem; color: var(--warm-gray); text-decoration: none;
+    border: 1px solid var(--border); padding: 0.7rem 1.5rem;
+    transition: all 0.2s;
+  }
+  .contact-link:hover { border-color: var(--gold); color: var(--gold); }
+  .contact-link svg { width: 16px; height: 16px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal); color: #666;
+    text-align: center; padding: 2rem;
+    font-size: 0.78rem; letter-spacing: 0.08em;
+  }
+  footer span { color: var(--gold); }
+
+  /* ── MODAL (WhatsApp order) ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 500;
+    background: rgba(0,0,0,0.6); align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--cream); padding: 2.5rem; max-width: 420px; width: 90%;
+    position: relative;
+  }
+  .modal h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; margin-bottom: 0.5rem; }
+  .modal p { font-size: 0.85rem; color: var(--warm-gray); margin-bottom: 1.5rem; line-height: 1.6; }
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem;
+    background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--warm-gray);
+  }
+  .wa-btn {
+    display: block; text-align: center;
+    background: #25D366; color: #fff; text-decoration: none;
+    padding: 0.9rem; font-family: 'Jost', sans-serif;
+    font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+  .ig-btn {
+    display: block; text-align: center;
+    background: var(--charcoal); color: var(--gold-light); text-decoration: none;
+    padding: 0.9rem; font-family: 'Jost', sans-serif;
+    font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+
+  /* ── ADMIN ── */
+  .admin-overlay {
+    display: none; position: fixed; inset: 0; z-index: 600;
+    background: rgba(0,0,0,0.7); align-items: center; justify-content: center;
+  }
+  .admin-overlay.open { display: flex; }
+  .admin-panel {
+    background: #fff; width: 90%; max-width: 500px;
+    max-height: 90vh; overflow-y: auto; padding: 2rem; position: relative;
+  }
+  .admin-panel h2 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.8rem;
+    margin-bottom: 0.3rem; color: var(--charcoal);
+  }
+  .admin-panel .admin-sub { font-size: 0.8rem; color: var(--warm-gray); margin-bottom: 1.5rem; }
+  .admin-login input {
+    display: block; width: 100%; padding: 0.75rem;
+    border: 1px solid #ddd; font-family: 'Jost', sans-serif; font-size: 0.9rem;
+    margin-bottom: 0.8rem; outline: none;
+  }
+  .admin-login input:focus { border-color: var(--gold); }
+  .admin-submit {
+    width: 100%; padding: 0.85rem; background: var(--charcoal);
+    color: var(--gold-light); border: none; font-family: 'Jost', sans-serif;
+    font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+    cursor: pointer;
+  }
+  .admin-submit:hover { background: var(--gold); color: #fff; }
+  .admin-err { color: #c0392b; font-size: 0.8rem; margin-top: 0.5rem; }
+  .admin-form { display: none; }
+  .admin-form label {
+    display: block; font-size: 0.75rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--warm-gray); margin-bottom: 0.35rem; margin-top: 1rem;
+  }
+  .admin-form input, .admin-form textarea, .admin-form select {
+    display: block; width: 100%; padding: 0.65rem;
+    border: 1px solid #ddd; font-family: 'Jost', sans-serif; font-size: 0.9rem;
+    outline: none; resize: vertical;
+  }
+  .admin-form input:focus, .admin-form textarea:focus { border-color: var(--gold); }
+  .admin-actions { display: flex; gap: 1rem; margin-top: 1.5rem; }
+  .admin-actions button {
+    flex: 1; padding: 0.8rem; border: none; cursor: pointer;
+    font-family: 'Jost', sans-serif; font-size: 0.78rem;
+    letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .btn-save { background: var(--gold); color: #fff; }
+  .btn-cancel { background: #eee; color: var(--charcoal); }
+  .admin-list { margin-top: 1.5rem; }
+  .admin-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.75rem 0; border-bottom: 1px solid #f0f0f0;
+    font-size: 0.85rem;
+  }
+  .admin-item-del {
+    background: none; border: none; color: #c0392b; cursor: pointer;
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .img-preview { max-width: 120px; max-height: 80px; margin-top: 0.5rem; object-fit: cover; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 6rem 1.5rem 3rem; flex-direction: column; }
+    .hero::before { width: 100%; clip-path: none; top: auto; bottom: 0; height: 40%; }
+    .hero-image-wrap { position: relative; right: auto; top: auto; transform: none; width: 100%; margin-top: 2rem; }
+    .hero-badge { left: 0; bottom: -0.5rem; }
+    .collection, .about, .delivery, .contact { padding: 4rem 1.5rem; }
+    .about { grid-template-columns: 1fr; gap: 2.5rem; }
+    .delivery-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Gleam <span>✦</span> Namie</a>
+  <ul class="nav-links">
+    <li><a href="#collection">Collection</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#delivery">Delivery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="admin-btn" onclick="openAdmin()">Owner Login</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">✦ Nairobi's Gold Jewelry Boutique</p>
+    <h1 class="hero-title">Wear Your<br><em>Gleam</em><br>Boldly.</h1>
+    <p class="hero-sub">Curated gold-tone statement pieces for the woman who turns heads before she speaks.</p>
+    <a href="#collection" class="hero-cta">Shop the Collection</a>
+  </div>
+  <div class="hero-image-wrap">
+    <img src="WhatsApp_Image_2026-04-11_at_6_21_50_AM__1_.jpeg" alt="Gold Star Earrings" onerror="this.style.display='none'">
+    <div class="hero-badge">Fashion-Forward. Always Gold.</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee" id="marquee-inner">
+    <span>Gold Statement Earrings</span><span class="dot">✦</span>
+    <span>Gleam by Namie</span><span class="dot">✦</span>
+    <span>Nairobi Delivery Available</span><span class="dot">✦</span>
+    <span>CBD Dynamic Mall Pickup</span><span class="dot">✦</span>
+    <span>Order via WhatsApp</span><span class="dot">✦</span>
+    <span>Bold. Elegant. You.</span><span class="dot">✦</span>
+    <span>Gold Statement Earrings</span><span class="dot">✦</span>
+    <span>Gleam by Namie</span><span class="dot">✦</span>
+    <span>Nairobi Delivery Available</span><span class="dot">✦</span>
+    <span>CBD Dynamic Mall Pickup</span><span class="dot">✦</span>
+    <span>Order via WhatsApp</span><span class="dot">✦</span>
+    <span>Bold. Elegant. You.</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- COLLECTION -->
+<section class="collection" id="collection">
+  <div class="section-header">
+    <p class="section-eyebrow">✦ Our Pieces</p>
+    <h2 class="section-title">The Collection</h2>
+  </div>
+  <div class="products-grid" id="products-grid"></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-text">
+    <p class="section-eyebrow">✦ Our Story</p>
+    <h2 class="about-title">Made for Women Who Love to Gleam</h2>
+    <div class="about-body">
+      <p>Gleam by Namie was born from a simple belief — that great jewelry shouldn't cost a fortune, but it should feel like it does. Every piece in our collection is handpicked for its quality, its boldness, and its ability to elevate any look.</p>
+      <p>Based fully online and serving Nairobi with love, we bring gold statement pieces right to your door. Because every woman deserves to walk in and command the room.</p>
+    </div>
+    <div class="about-feature">
+      <div class="feature-item">
+        <span class="feature-num">100%</span>
+        <span class="feature-label">Gold Tone</span>
+      </div>
+      <div class="feature-item">
+        <span class="feature-num">NBI</span>
+        <span class="feature-label">Based & Delivered</span>
+      </div>
+      <div class="feature-item">
+        <span class="feature-num">5★</span>
+        <span class="feature-label">Curated Quality</span>
+      </div>
+    </div>
+  </div>
+  <div class="about-image">
+    <img src="WhatsApp_Image_2026-04-11_at_6_21_51_AM.jpeg" alt="Gold Ball Stud Earrings" onerror="this.src=''; this.alt='Gleam by Namie';">
+    <div class="about-accent"></div>
+  </div>
+</section>
+
+<!-- DELIVERY -->
+<section class="delivery" id="delivery">
+  <div class="section-header">
+    <p class="section-eyebrow">✦ How It Works</p>
+    <h2 class="section-title">Order & Receive</h2>
+  </div>
+  <div class="delivery-grid">
+    <div class="delivery-card">
+      <div class="delivery-icon">✦</div>
+      <h3 class="delivery-title">Browse & Choose</h3>
+      <p class="delivery-text">Browse our curated gold pieces and select what catches your eye. Every piece is in stock and ready.</p>
+    </div>
+    <div class="delivery-card">
+      <div class="delivery-icon">💬</div>
+      <h3 class="delivery-title">Order via WhatsApp</h3>
+      <p class="delivery-text">Tap "Order" on any piece and you'll be connected directly to us on WhatsApp to confirm your order.</p>
+    </div>
+    <div class="delivery-card">
+      <div class="delivery-icon">📍</div>
+      <h3 class="delivery-title">Pickup or Delivery</h3>
+      <p class="delivery-text">Pick up at <strong>CBD Dynamic Mall</strong> in Nairobi, or arrange delivery to your location with us directly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-header">
+    <p class="section-eyebrow">✦ Reach Us</p>
+    <h2 class="section-title">Get in Touch</h2>
+  </div>
+  <p style="color:var(--warm-gray); font-size:0.9rem; line-height:1.8;">
+    We'd love to hear from you — whether it's an order, a question, or just to say hi.<br>Reach us on any of the channels below.
+  </p>
+  <div class="contact-links">
+    <a href="https://wa.me/254748339737" class="contact-link" target="_blank">
+      <svg viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.986-1.406A9.94 9.94 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z" fill-rule="evenodd" clip-rule="evenodd"/></svg>
+      +254 748 339 737
+    </a>
+    <a href="mailto:kassimzamirah@gmail.com" class="contact-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      kassimzamirah@gmail.com
+    </a>
+    <a href="https://instagram.com/gleamby.namie" class="contact-link" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      @gleamby.namie
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span>Gleam by Namie</span> · Nairobi, Kenya · All rights reserved</p>
+</footer>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="order-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3 id="modal-product-name">Gold Hoop Earrings</h3>
+    <p id="modal-product-price" style="color:var(--gold); font-size:1rem; margin-bottom:0.5rem;"></p>
+    <p>Tap below to order this piece on WhatsApp or DM us on Instagram. We'll confirm availability and arrange delivery or pickup at CBD Dynamic Mall.</p>
+    <a href="#" id="wa-order-link" class="wa-btn" target="_blank">💬 Order on WhatsApp</a>
+    <a href="https://instagram.com/gleamby.namie" class="ig-btn" target="_blank">📸 DM on Instagram</a>
+  </div>
+</div>
+
+<!-- ADMIN OVERLAY -->
+<div class="admin-overlay" id="admin-overlay">
+  <div class="admin-panel">
+    <button class="modal-close" onclick="closeAdmin()">✕</button>
+    <h2>Owner Panel</h2>
+    <p class="admin-sub">Gleam by Namie — Product Manager</p>
+
+    <!-- Login -->
+    <div class="admin-login" id="admin-login">
+      <input type="password" id="admin-pass" placeholder="Enter owner password" onkeydown="if(event.key==='Enter')adminLogin()">
+      <button class="admin-submit" onclick="adminLogin()">Login</button>
+      <p class="admin-err" id="admin-err"></p>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="admin-form" id="admin-dashboard">
+      <p style="font-size:0.85rem; color:var(--warm-gray); margin-bottom:1rem;">Add new products below. They appear instantly on the site.</p>
+
+      <label>Product Name</label>
+      <input type="text" id="new-name" placeholder="e.g. Gold Chunky Hoops">
+
+      <label>Description</label>
+      <textarea id="new-desc" rows="2" placeholder="Short description of the piece..."></textarea>
+
+      <label>Price (KES)</label>
+      <input type="text" id="new-price" placeholder="e.g. KES 850">
+
+      <label>Product Image (upload photo)</label>
+      <input type="file" id="new-img" accept="image/*" onchange="previewImg(this)">
+      <img id="img-preview-el" class="img-preview" style="display:none;">
+
+      <div class="admin-actions">
+        <button class="btn-save" onclick="addProduct()">Add Product</button>
+        <button class="btn-cancel" onclick="clearForm()">Clear</button>
+      </div>
+
+      <div class="admin-list" id="admin-product-list"></div>
+
+      <div style="margin-top:1.5rem; border-top:1px solid #eee; padding-top:1rem;">
+        <p style="font-size:0.75rem; color:#aaa;">Change password:</p>
+        <input type="password" id="new-pass1" placeholder="New password" style="margin-top:0.5rem; display:block; width:100%; padding:0.5rem; border:1px solid #ddd; font-family:Jost,sans-serif; font-size:0.85rem; outline:none; margin-bottom:0.5rem;">
+        <input type="password" id="new-pass2" placeholder="Confirm new password" style="display:block; width:100%; padding:0.5rem; border:1px solid #ddd; font-family:Jost,sans-serif; font-size:0.85rem; outline:none; margin-bottom:0.5rem;">
+        <button onclick="changePassword()" style="padding:0.5rem 1rem; background:var(--charcoal); color:var(--gold-light); border:none; cursor:pointer; font-family:Jost,sans-serif; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em;">Update Password</button>
+        <p id="pass-msg" style="font-size:0.8rem; margin-top:0.4rem;"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Default products (built-in images) ──
+const DEFAULT_PRODUCTS = [
+  {
+    id: 'p1',
+    name: 'Classic Chunky Hoops',
+    desc: 'Bold, polished gold-tone double hoops. A timeless statement for any occasion.',
+    price: 'KES 950',
+    img: 'WhatsApp_Image_2026-04-11_at_6_21_50_AM.jpeg'
+  },
+  {
+    id: 'p2',
+    name: 'Gold Star Drop Earrings',
+    desc: 'Geometric star-shaped drops with a textured gold finish. Edgy meets elegant.',
+    price: 'KES 850',
+    img: 'WhatsApp_Image_2026-04-11_at_6_21_50_AM__1_.jpeg'
+  },
+  {
+    id: 'p3',
+    name: 'Mirror Ball Studs',
+    desc: 'Oversized polished ball studs that catch every light. Bold and effortlessly chic.',
+    price: 'KES 750',
+    img: 'WhatsApp_Image_2026-04-11_at_6_21_51_AM.jpeg'
+  },
+  {
+    id: 'p4',
+    name: 'Liquid Gold Discs',
+    desc: 'Molten-look oversized disc earrings with a rippled surface. A true conversation starter.',
+    price: 'KES 900',
+    img: 'WhatsApp_Image_2026-04-11_at_6_21_51_AM__1_.jpeg'
+  },
+  {
+    id: 'p5',
+    name: 'Bow Luxe Studs',
+    desc: 'Chic gold bow studs with sculpted detail. Sweet, bold, and totally you.',
+    price: 'KES 800',
+    img: 'WhatsApp_Image_2026-04-11_at_6_21_40_AM.jpeg'
+  }
+];
+
+// ── State ──
+const PASS_KEY = 'gleam_admin_pass';
+const PRODUCTS_KEY = 'gleam_products';
+let adminPass = localStorage.getItem(PASS_KEY) || 'gleam2026';
+
+function getProducts() {
+  const saved = localStorage.getItem(PRODUCTS_KEY);
+  return saved ? JSON.parse(saved) : [];
+}
+function saveProducts(arr) {
+  localStorage.setItem(PRODUCTS_KEY, JSON.stringify(arr));
+}
+
+// ── Render products ──
+function renderProducts() {
+  const custom = getProducts();
+  const all = [...DEFAULT_PRODUCTS, ...custom];
+  const grid = document.getElementById('products-grid');
+  grid.innerHTML = all.map(p => `
+    <div class="product-card">
+      <div class="product-img-wrap">
+        ${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy">` : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#ccc;font-size:2rem;">✦</div>`}
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">${p.name}</h3>
+        <p class="product-desc">${p.desc}</p>
+        <div class="product-footer">
+          <span class="product-price">${p.price}</span>
+          <button class="order-btn" onclick="openOrderModal('${p.name.replace(/'/g,"\\'")}','${p.price}')">Order</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── Order modal ──
+function openOrderModal(name, price) {
+  document.getElementById('modal-product-name').textContent = name;
+  document.getElementById('modal-product-price').textContent = price;
+  const msg = encodeURIComponent(`Hi Namie! I'd like to order: ${name} (${price})`);
+  document.getElementById('wa-order-link').href = `https://wa.me/254748339737?text=${msg}`;
+  document.getElementById('order-modal').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('order-modal').classList.remove('open');
+}
+document.getElementById('order-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// ── Admin ──
+function openAdmin() { document.getElementById('admin-overlay').classList.add('open'); }
+function closeAdmin() {
+  document.getElementById('admin-overlay').classList.remove('open');
+  document.getElementById('admin-login').style.display = 'block';
+  document.getElementById('admin-dashboard').style.display = 'none';
+  document.getElementById('admin-pass').value = '';
+  document.getElementById('admin-err').textContent = '';
+}
+document.getElementById('admin-overlay').addEventListener('click', function(e) {
+  if (e.target === this) closeAdmin();
+});
+
+function adminLogin() {
+  const val = document.getElementById('admin-pass').value;
+  if (val === adminPass) {
+    document.getElementById('admin-login').style.display = 'none';
+    document.getElementById('admin-dashboard').style.display = 'block';
+    renderAdminList();
+  } else {
+    document.getElementById('admin-err').textContent = 'Incorrect password. Try again.';
+  }
+}
+
+let newImgData = null;
+function previewImg(input) {
+  if (!input.files[0]) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    newImgData = e.target.result;
+    const el = document.getElementById('img-preview-el');
+    el.src = newImgData; el.style.display = 'block';
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+
+function addProduct() {
+  const name = document.getElementById('new-name').value.trim();
+  const desc = document.getElementById('new-desc').value.trim();
+  const price = document.getElementById('new-price').value.trim();
+  if (!name || !price) { alert('Please fill in at least the name and price.'); return; }
+  const products = getProducts();
+  products.push({ id: 'c' + Date.now(), name, desc, price, img: newImgData || '' });
+  saveProducts(products);
+  renderProducts();
+  renderAdminList();
+  clearForm();
+}
+
+function clearForm() {
+  document.getElementById('new-name').value = '';
+  document.getElementById('new-desc').value = '';
+  document.getElementById('new-price').value = '';
+  document.getElementById('new-img').value = '';
+  document.getElementById('img-preview-el').style.display = 'none';
+  newImgData = null;
+}
+
+function deleteProduct(id) {
+  if (!confirm('Delete this product?')) return;
+  const products = getProducts().filter(p => p.id !== id);
+  saveProducts(products);
+  renderProducts();
+  renderAdminList();
+}
+
+function renderAdminList() {
+  const custom = getProducts();
+  const list = document.getElementById('admin-product-list');
+  if (!custom.length) { list.innerHTML = '<p style="font-size:0.8rem;color:#aaa;margin-top:1rem;">No custom products yet.</p>'; return; }
+  list.innerHTML = '<p style="font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:#aaa;margin-bottom:0.5rem;">Your added products</p>' +
+    custom.map(p => `
+      <div class="admin-item">
+        <span>${p.name} — ${p.price}</span>
+        <button class="admin-item-del" onclick="deleteProduct('${p.id}')">Remove</button>
+      </div>
+    `).join('');
+}
+
+function changePassword() {
+  const p1 = document.getElementById('new-pass1').value;
+  const p2 = document.getElementById('new-pass2').value;
+  const msg = document.getElementById('pass-msg');
+  if (!p1) { msg.style.color = '#c0392b'; msg.textContent = 'Enter a new password.'; return; }
+  if (p1 !== p2) { msg.style.color = '#c0392b'; msg.textContent = 'Passwords do not match.'; return; }
+  adminPass = p1;
+  localStorage.setItem(PASS_KEY, p1);
+  msg.style.color = 'green'; msg.textContent = 'Password updated!';
+  document.getElementById('new-pass1').value = '';
+  document.getElementById('new-pass2').value = '';
+}
+
+// ── Init ──
+renderProducts();
+</script>
+</body>
+</html>
